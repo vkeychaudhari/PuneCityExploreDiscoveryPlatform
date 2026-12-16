@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="mr" data-lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>पुण्यातली ठिकाणं — Pune Is Best City</title>
+  <meta name="description" content="पुण्यातली आणि पुण्याजवळची मंदिरं, खाऊगिरी, हिडन जेम्स, उत्सव आणि वीकेंड प्लॅन्स — एकाच जागी.">
+  <meta name="theme-color" content="#7A1E2C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pune Is Best City">
+  <meta property="og:title" content="पुण्यातली ठिकाणं — Pune Is Best City">
+  <meta property="og:description" content="आमच्या रील्समधली सगळी ठिकाणं एकाच जागी.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try{if(localStorage.getItem("pibc-lang")==="en"){document.documentElement.setAttribute("data-lang","en");document.documentElement.lang="en";}}catch(e){}</script>
+</head>
+<body data-page="explore"
+      data-title-mr="पुण्यातली ठिकाणं — Pune Is Best City"
+      data-title-en="Explore Pune — Pune Is Best City">
+
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-dark">🧭 <span lang="mr">एक्सप्लोर</span><span lang="en">Explore</span></span>
+        <h1><span lang="mr">पुण्यातली ठिकाणं</span><span lang="en">Places in &amp; around Pune</span></h1>
+        <p>
+          <span lang="mr">आमच्या रील्समधली सगळी ठिकाणं एकाच जागी. कॅटेगरी निवडा, शोधा आणि पुढचा प्लॅन ठरवा!</span>
+          <span lang="en">Every place from our reels, in one spot. Pick a category, search and plan your next outing!</span>
+        </p>
+      </div>
+    </section>
+    <div class="paithani" aria-hidden="true"></div>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span class="visually-hidden"><span lang="mr">ठिकाण शोधा</span><span lang="en">Search places</span></span>
+            <input id="search" type="search" autocomplete="off"
+                   placeholder="शोधा: जेजुरी, थाळी, क्रिकेट…"
+                   data-i18n-attr="placeholder"
+                   data-mr-placeholder="शोधा: जेजुरी, थाळी, क्रिकेट…"
+                   data-en-placeholder="Search: Jejuri, thali, cricket…">
+          </label>
+          <div class="chips" id="chips" role="group"
+               aria-label="कॅटेगरी" data-i18n-attr="aria-label" data-mr-aria-label="कॅटेगरी" data-en-aria-label="Categories"></div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <div class="place-grid" id="place-grid"></div>
+
+        <div class="empty" id="empty" hidden>
+          <p class="empty-big"><span lang="mr">काहीच सापडलं नाही 🤷</span><span lang="en">Nothing found 🤷</span></p>
+          <div class="pati pati-sm" role="note">
+            <p lang="mr">शोधण्यापूर्वी स्पेलिंग तपासावे.</p>
+            <p lang="en">Kindly check your spelling before searching.</p>
+            <span class="sign"><span lang="mr">— व्यवस्थापन</span><span lang="en">— The Management</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="place-dialog" class="place-dialog" aria-labelledby="pd-title">
+    <div class="pd-inner">
+      <button class="pd-close" type="button" aria-label="बंद करा"
+              data-i18n-attr="aria-label" data-mr-aria-label="बंद करा" data-en-aria-label="Close">✕</button>
+      <div class="pd-info" id="pd-info"></div>
+      <div class="pd-reel" id="pd-reel"></div>
+    </div>
+  </dialog>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
