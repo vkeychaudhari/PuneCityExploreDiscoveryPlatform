@@ -4,10 +4,14 @@
    Navin reel / thikan add karaycha asel tar FAKT hi file badla.
    PLACES madhla ek block copy kara, paste kara ani mahiti badla.
    Prateka thikani "mr" = Marathi, "en" = English.
+   Badal kelyavar chalva:  node tools/build.mjs
+   (te pratyek thikanache page ani sitemap parat banavte)
    ========================================================= */
 
 window.SITE = {
   name: "Pune Is Best City",
+  // Website cha live patta, shevti "/" sobat. Domain badlala tar ithe badla.
+  url: "https://vkeychaudhari.github.io/PuneCityExploreDiscoveryPlatform/",
   handle: "pune_is_best_city",
   instagram: "https://www.instagram.com/pune_is_best_city/",
   instagramDM: "https://ig.me/m/pune_is_best_city",
@@ -100,6 +104,10 @@ window.CATEGORIES = [
    yt       — YouTube Short ID (optional)
    date     — reel chi tarikh (YYYY-MM-DD)
    map      — Google Maps var shodhaycha text; nasel tar null
+   lat, lng — nakashavarchi jaga (optional). Google Maps var tya jagevar
+              right-click kara; varchya ankdyavar click kela ki copy hotat.
+   kind     — "event" (utsav/spardha) kiva "experience"; sadhya jagesathi
+              lihu naka. Fakt sadhya jaga "Aaj kuthe jaycha?" madhe yetat.
    handle   — reel madhe tag kelela Instagram account (optional)
    photo    — "assets/img/places/naav.jpg" (optional; nasel tar rangit card)
    pinned   — true asel tar Home page var "Sadhya gajtay" madhe
@@ -111,7 +119,7 @@ window.PLACES = [
     tags: ["weekend"],
     emoji: "🙏",
     name: { mr: "प्रति शिर्डी साई मंदिर", en: "Prati Shirdi Sai Mandir" },
-    area: { mr: "शिरगाव · पुण्यापासून ~३० किमी", en: "Shirgaon · ~30 km from Pune" },
+    area: { mr: "शिरगाव, मावळ · पुण्यापासून ~३० किमी", en: "Shirgaon, Maval · ~30 km from Pune" },
     desc: {
       mr: "सोनेरी झळाळी असलेलं भव्य-दिव्य साई मंदिर, शांत परिसर आणि मनाला समाधान देणारं दर्शन. दर्शनानंतर प्रसाद घ्यायला विसरू नका!",
       en: "A grand, golden Sai Baba temple with peaceful surroundings and a deeply calming darshan. Don't leave without the prasad!",
@@ -123,6 +131,8 @@ window.PLACES = [
     yt: "JEflEtH6F8c",
     date: "2026-12-13",
     map: "Prati Shirdi Sai Mandir Shirgaon",
+    lat: 18.68028,
+    lng: 73.6892,
     pinned: true,
     keywords: "sai baba shirdi om sai ram साईबाबा",
   },
@@ -144,6 +154,8 @@ window.PLACES = [
     reel: "Dg4tWDdTgoj",
     date: "2026-12-13",
     map: "Ekvira Devi Temple Karla",
+    lat: 18.78315,
+    lng: 73.47025,
     keywords: "ekveera karla lonavala devi renuka",
   },
   {
@@ -152,7 +164,7 @@ window.PLACES = [
     tags: [],
     emoji: "🍗",
     name: { mr: "हॉटेल चिलापीवाला", en: "Hotel Chilapiwala" },
-    area: { mr: "पुणे", en: "Pune" },
+    area: { mr: "भूगाव, पुणे", en: "Bhugaon, Pune" },
     desc: {
       mr: "फक्त ₹३५० मध्ये अनलिमिटेड चिकन थाळी! अस्सल गावरान चव, चुलीवरचा स्वाद आणि तंदूरमधल्या गरमागरम रोट्या.",
       en: "An unlimited chicken thali for just ₹350! Authentic village-style flavours, chulha-cooked taste and hot rotis straight from the tandoor.",
@@ -163,12 +175,15 @@ window.PLACES = [
     ],
     reel: "Dgu9_7xsnY1",
     date: "2026-12-09",
-    map: "Hotel Chilapi Wala Pune",
+    map: "Hotel Chilapiwala Bhugaon Pune",
+    lat: 18.50165,
+    lng: 73.75945,
     handle: "hotel_chilapi_wala",
     keywords: "chicken thali unlimited non veg gavran",
   },
   {
     id: "kantara-jivant-dekhava",
+    kind: "event",
     cat: "utsav",
     tags: [],
     emoji: "🥁",
@@ -203,7 +218,9 @@ window.PLACES = [
     ],
     reel: "Dgp9GNGM7SJ",
     date: "2026-12-07",
-    map: "Shri Rameshwar Temple Bhukum Pune",
+    map: "Swayambhu Shree Rameshwar Devasthan Bhukum",
+    lat: 18.49577,
+    lng: 73.72036,
     handle: "rameshwar_devasthan_bhukum",
     keywords: "shiv mahadev nandi shiva temple",
   },
@@ -224,6 +241,8 @@ window.PLACES = [
     reel: "DgllUXgqDVx",
     date: "2026-12-05",
     map: "Sarovarr Manas Lake Bhugaon Pune",
+    lat: 18.49388,
+    lng: 73.73869,
     handle: "sarovarrpunee",
     pinned: true,
     keywords: "restaurant ship lake dinner non veg fish",
@@ -234,7 +253,7 @@ window.PLACES = [
     tags: [],
     emoji: "🎬",
     name: { mr: "PVR डायरेक्टर्स कट", en: "PVR Director's Cut" },
-    area: { mr: "पुणे", en: "Pune" },
+    area: { mr: "द कोपा, कोरेगाव पार्क", en: "The Kopa, Koregaon Park" },
     desc: {
       mr: "पिक्चर बघायचा तर राजेशाही थाटात! आलिशान रिक्लायनर सीट्स, उशी आणि ब्लँकेट, सीटवरच गरमागरम जेवण, सोनेरी दिव्यांचा माहोल आणि Dolby साउंड.",
       en: "Movies, the royal way! Plush recliners with pillow and blanket, hot food served right at your seat, golden lighting and Dolby sound.",
@@ -245,12 +264,15 @@ window.PLACES = [
     reel: "DgjIsMnqWIx",
     date: "2026-12-04",
     map: "PVR Director's Cut Pune",
+    lat: 18.53828,
+    lng: 73.90771,
     handle: "pvrdirectorscut",
     pinned: true,
     keywords: "movie cinema theatre film recliner",
   },
   {
     id: "yara-premier-league",
+    kind: "event",
     cat: "lifestyle",
     tags: [],
     emoji: "🏏",
@@ -285,15 +307,18 @@ window.PLACES = [
     yt: "Fzm9KYL-eBk",
     date: "2026-12-03",
     map: "Jejuri Khandoba Temple",
+    lat: 18.27234,
+    lng: 74.16033,
     keywords: "khandoba malhar bhandara jejuri",
   },
   {
     id: "poona-western-club",
+    kind: "experience",
     cat: "lifestyle",
     tags: [],
     emoji: "🌅",
     name: { mr: "द पूना वेस्टर्न क्लब", en: "The Poona Western Club" },
-    area: { mr: "पुणे", en: "Pune" },
+    area: { mr: "भूगाव, पुणे", en: "Bhugaon, Pune" },
     desc: {
       mr: "पहाटेची थंड हवा, गुलाबी आकाश, हिरवंगार ग्राउंड आणि सोबत मित्र — सकाळचं क्रिकेट असं असेल, तर दिवस भारीच जाणार!",
       en: "Cool dawn air, a pink sky, a lush green ground and your gang — with morning cricket like this, the whole day turns great!",
@@ -302,11 +327,14 @@ window.PLACES = [
     reel: "DgfbVw9sPWW",
     date: "2026-12-03",
     map: "The Poona Western Club Pune",
+    lat: 18.49592,
+    lng: 73.75254,
     handle: "thepoonawesternclub",
     keywords: "cricket morning sunrise club sports",
   },
   {
     id: "mutha-khore-warkari",
+    kind: "event",
     cat: "utsav",
     tags: [],
     emoji: "🌼",

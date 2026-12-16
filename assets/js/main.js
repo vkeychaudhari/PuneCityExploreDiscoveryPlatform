@@ -33,7 +33,11 @@
   const usedCats = () => CATS.filter((c) => countIn(c.id) > 0);
   const reelUrl = (code) => `https://www.instagram.com/reel/${encodeURIComponent(code)}/`;
   const mapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-  const placeHref = (p) => `${BASE}explore.html#${encodeURIComponent(p.id)}`;
+  // Pratyek thikanache page tools/build.mjs banavto: places/<id>.html
+  const placeHref = (p) => `${BASE}places/${encodeURIComponent(p.id)}.html`;
+  const pick = (o) => (o ? o[currentLang()] || o.mr || "" : "");
+  const hasPin = (p) => typeof p.lat === "number" && typeof p.lng === "number";
+  const isVisitable = (p) => !p.kind && Boolean(p.map);
   const byDate = PLACES.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const placesLabel = (n) =>
     bi(`${toMr(n)} ${n === 1 ? "ठिकाण" : "ठिकाणं"}`, `${n} ${n === 1 ? "place" : "places"}`);
@@ -74,6 +78,34 @@
       }
     }
   }
+
+  // Mobile var share menu (WhatsApp vagaire); nahitar link copy
+  async function sharePlace(p) {
+    const url = new URL(placeHref(p), location.href).href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `${pick(p.name)} — Pune Is Best City`, url });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    const ok = await copyText(url);
+    toast(ok ? bi("लिंक कॉपी झाली ✅", "Link copied ✅") : bi("लिंक कॉपी झाली नाही", "Couldn't copy the link"));
+  }
+
+  // Don jagantle antar (km)
+  function km(a, b) {
+    const rad = (d) => (d * Math.PI) / 180;
+    const dLat = rad(b.lat - a.lat);
+    const dLng = rad(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  }
+  const distLabel = (d) =>
+    d < 1
+      ? bi("१ किमीपेक्षा कमी", "under 1 km")
+      : bi(`~${toMr(Math.round(d))} किमी`, `~${Math.round(d)} km`);
 
   let toastTimer;
   function toast(html) {
@@ -120,6 +152,7 @@
   const NAV = [
     { id: "home", href: "index.html", mr: "मुख्यपान", en: "Home" },
     { id: "explore", href: "explore.html", mr: "ठिकाणं", en: "Explore" },
+    { id: "map", href: "map.html", mr: "नकाशा", en: "Map" },
     { id: "videos", href: "videos.html", mr: "व्हिडिओ", en: "Videos" },
     { id: "about", href: "about.html", mr: "आमच्याबद्दल", en: "About" },
     { id: "collab", href: "collab.html", mr: "कोलॅब", en: "Collab" },
@@ -324,12 +357,313 @@
       latest.innerHTML = byDate.slice(0, 3).map(reelBlock).join("");
       processInstagram();
     });
+
+    initPicker();
+  }
+
+  /* ---------- "Aaj kuthe jaycha?" random picker ---------- */
+  function initPicker() {
+    const box = $("#picker");
+    if (!box) return;
+    const pool = PLACES.filter(isVisitable);
+    if (!pool.length) {
+      box.closest("section").hidden = true;
+      return;
+    }
+    const moods = $("#picker-moods");
+    const stage = $("#picker-result");
+    const btn = $("#picker-roll");
+    const cats = CATS.filter((c) => pool.some((p) => inCat(p, c.id)));
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let mood = "all";
+    let last = null;
+    let rolling = false;
+
+    moods.innerHTML = [
+      `<button class="chip" type="button" data-mood="all" aria-pressed="true">✨ ${bi("काहीही चालेल", "Surprise me")}</button>`,
+      ...cats.map(
+        (c) => `<button class="chip" type="button" data-mood="${c.id}" aria-pressed="false">${c.emoji} ${bi(esc(c.mr), esc(c.en))}</button>`
+      ),
+    ].join("");
+    moods.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-mood]");
+      if (!b) return;
+      mood = b.dataset.mood;
+      $$("[data-mood]", moods).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    });
+
+    function show(p) {
+      const c = catById(p.cat) || {};
+      stage.innerHTML = `
+        <div class="picker-card g-${esc(p.cat)}">
+          <span class="poster-letter" aria-hidden="true">${esc(firstLetter(p.name.mr))}</span>
+          <span class="poster-cat">${esc(c.emoji || "")} ${bi(esc(c.mr || ""), esc(c.en || ""))}</span>
+          <span class="picker-emoji" aria-hidden="true">${esc(p.emoji || "📍")}</span>
+          <h3>${biText(p.name)}</h3>
+          <p class="picker-area">📍 ${biText(p.area)}</p>
+          <div class="btn-row">
+            <a class="btn btn-light" href="${placeHref(p)}">${bi("चला, ठरलं! →", "Let's go! →")}</a>
+            <a class="btn btn-outline-light" href="${mapUrl(p.map)}" ${EXT}>📍 Maps</a>
+          </div>
+        </div>
+        <p class="picker-note">${bi("ठरलं तर मग! आता उगाच विचार करत बसू नये. — व्यवस्थापन", "Decided! Now kindly stop overthinking. — The Management")}</p>`;
+      btn.innerHTML = `🎲 ${bi("पुन्हा फासा टाका", "Roll again")}`;
+      stage.removeAttribute("aria-busy");
+    }
+
+    btn.addEventListener("click", () => {
+      if (rolling) return;
+      const list = pool.filter((p) => mood === "all" || inCat(p, mood));
+      const choices = list.length > 1 ? list.filter((p) => p !== last) : list;
+      const chosen = choices[Math.floor(Math.random() * choices.length)];
+      last = chosen;
+      if (calm) {
+        show(chosen);
+        return;
+      }
+      rolling = true;
+      box.classList.add("rolling");
+      stage.setAttribute("aria-busy", "true");
+      let step = 0;
+      const tick = () => {
+        const p = list[Math.floor(Math.random() * list.length)];
+        stage.innerHTML = `<div class="picker-spin"><span class="picker-emoji" aria-hidden="true">${esc(
+          p.emoji || "📍"
+        )}</span><strong>${biText(p.name)}</strong></div>`;
+        step += 1;
+        if (step < 12) {
+          setTimeout(tick, 50 + step * 10);
+        } else {
+          rolling = false;
+          box.classList.remove("rolling");
+          show(chosen);
+        }
+      };
+      tick();
+    });
+  }
+
+  /* ---------- Pune Map ---------- */
+  function popupHtml(p) {
+    return `
+      <div class="pop">
+        <strong>${esc(p.emoji || "")} ${biText(p.name)}</strong>
+        <span class="pop-area">📍 ${biText(p.area)}</span>
+        <span class="pop-dist" data-dist-for="${esc(p.id)}"></span>
+        <span class="pop-actions">
+          <a href="${placeHref(p)}">${bi("अधिक माहिती →", "Details →")}</a>
+          ${p.map ? `<a href="${mapUrl(p.map)}" ${EXT}>${bi("दिशा 🧭", "Directions 🧭")}</a>` : ""}
+        </span>
+      </div>`;
+  }
+
+  function initMap() {
+    const el = $("#map");
+    if (!el) return;
+    const list = $("#map-list");
+    const chips = $("#map-chips");
+    const nearBtn = $("#near-me");
+    const offMap = $("#off-map");
+    const pinned = byDate.filter(hasPin);
+    const unpinned = byDate.filter((p) => !hasPin(p));
+
+    if (offMap) {
+      offMap.innerHTML = unpinned
+        .map((p) => `<a href="${placeHref(p)}">${esc(p.emoji || "")} ${biText(p.name)}</a>`)
+        .join("");
+      offMap.closest(".off-map").hidden = unpinned.length === 0;
+    }
+
+    if (!window.L) {
+      el.innerHTML = `<p class="map-error">${bi(
+        "नकाशा लोड झाला नाही. इंटरनेट तपासून पान रिफ्रेश करा.",
+        "The map couldn't load. Check your internet and refresh."
+      )}</p>`;
+      return;
+    }
+
+    const map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    // Page scroll karatana nakasha zoom hou naye; click kelyavarach zoom
+    map.on("focus", () => map.scrollWheelZoom.enable());
+    map.on("blur", () => map.scrollWheelZoom.disable());
+
+    const markers = new Map();
+    pinned.forEach((p) => {
+      const icon = L.divIcon({
+        className: "pin",
+        html: `<span class="pin-body g-${esc(p.cat)}"><span class="pin-emoji">${esc(p.emoji || "📍")}</span></span>`,
+        iconSize: [36, 36],
+        iconAnchor: [18, 44],
+        popupAnchor: [0, -40],
+      });
+      const m = L.marker([p.lat, p.lng], { icon, title: `${p.name.mr} · ${p.name.en}`, alt: p.name.en, riseOnHover: true });
+      m.bindPopup(popupHtml(p), { maxWidth: 260 });
+      markers.set(p.id, m);
+    });
+
+    let active = "all";
+    let me = null;
+    let meMarker = null;
+    const visible = () => pinned.filter((p) => active === "all" || inCat(p, active));
+
+    function renderList() {
+      const items = visible().map((p) => ({ p, d: me ? km(me, p) : null }));
+      if (me) items.sort((a, b) => a.d - b.d);
+      list.innerHTML = items
+        .map(
+          ({ p, d }) => `
+          <button class="map-item" type="button" data-id="${esc(p.id)}">
+            <span class="mi-emoji g-${esc(p.cat)}" aria-hidden="true">${esc(p.emoji || "📍")}</span>
+            <span class="mi-text"><strong>${biText(p.name)}</strong><small>${biText(p.area)}</small></span>
+            ${d !== null ? `<span class="mi-dist">${distLabel(d)}</span>` : ""}
+          </button>`
+        )
+        .join("");
+    }
+
+    function showMarkers(fit) {
+      const ids = new Set(visible().map((p) => p.id));
+      markers.forEach((m, id) => (ids.has(id) ? m.addTo(map) : m.remove()));
+      if (!fit) return;
+      const pts = visible().map((p) => [p.lat, p.lng]);
+      if (me) pts.push([me.lat, me.lng]);
+      if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 12 });
+    }
+
+    function syncChips() {
+      $$(".chip", chips).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === active)));
+    }
+
+    function focusPlace(id, scroll) {
+      const p = pinned.find((x) => x.id === id);
+      const m = markers.get(id);
+      if (!p || !m) return;
+      if (!map.hasLayer(m)) {
+        active = "all";
+        syncChips();
+        showMarkers(false);
+        renderList();
+      }
+      map.setView([p.lat, p.lng], Math.max(map.getZoom(), 13));
+      m.openPopup();
+      $$(".map-item", list).forEach((b) => b.classList.toggle("active", b.dataset.id === id));
+      if (scroll) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    const cats = CATS.filter((c) => pinned.some((p) => inCat(p, c.id)));
+    chips.innerHTML = [
+      `<button class="chip" type="button" data-cat="all">${bi("सगळं", "All")} <b>${num(pinned.length)}</b></button>`,
+      ...cats.map(
+        (c) =>
+          `<button class="chip" type="button" data-cat="${c.id}">${c.emoji} ${bi(esc(c.mr), esc(c.en))} <b>${num(
+            pinned.filter((p) => inCat(p, c.id)).length
+          )}</b></button>`
+      ),
+    ].join("");
+    chips.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      active = b.dataset.cat;
+      syncChips();
+      map.closePopup();
+      showMarkers(true);
+      renderList();
+    });
+
+    list.addEventListener("click", (e) => {
+      const b = e.target.closest(".map-item");
+      if (b) focusPlace(b.dataset.id, window.matchMedia("(max-width: 900px)").matches);
+    });
+
+    map.on("popupopen", (e) => {
+      const span = e.popup.getElement() && e.popup.getElement().querySelector("[data-dist-for]");
+      if (!span || !me) return;
+      const p = pinned.find((x) => x.id === span.dataset.distFor);
+      if (p) span.innerHTML = `${bi("तुमच्यापासून", "From you")} ${distLabel(km(me, p))}`;
+    });
+
+    if (nearBtn) {
+      nearBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          toast(bi("या ब्राउझरमध्ये लोकेशनची सोय नाही", "Location isn't available in this browser"));
+          return;
+        }
+        nearBtn.disabled = true;
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            nearBtn.disabled = false;
+            me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            if (meMarker) {
+              meMarker.setLatLng([me.lat, me.lng]);
+            } else {
+              meMarker = L.marker([me.lat, me.lng], {
+                icon: L.divIcon({ className: "pin", html: '<span class="me-dot"></span>', iconSize: [18, 18], iconAnchor: [9, 9] }),
+                keyboard: false,
+              })
+                .addTo(map)
+                .bindPopup(bi("तुम्ही इथे आहात", "You are here"));
+            }
+            renderList();
+            showMarkers(true);
+            const note = $("#dist-note");
+            if (note) note.hidden = false;
+            toast(bi("जवळची ठिकाणं आधी दाखवली ✅", "Nearest places are shown first ✅"));
+          },
+          () => {
+            nearBtn.disabled = false;
+            toast(bi("लोकेशन मिळालं नाही. परवानगी तपासा.", "Couldn't get your location. Check the permission."));
+          },
+          { timeout: 10000, maximumAge: 300000 }
+        );
+      });
+    }
+
+    syncChips();
+    showMarkers(true);
+    renderList();
+
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id) focusPlace(id, false);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+  }
+
+  /* ---------- Thikanache vegle page (places/<id>.html) ---------- */
+  function initPlace() {
+    const p = PLACES.find((x) => x.id === body.dataset.place);
+    const related = $("#related");
+    if (p && related) {
+      const others = byDate.filter((x) => x.id !== p.id);
+      const alike = others.filter((x) => x.cat === p.cat || (p.tags || []).some((t) => inCat(x, t)));
+      related.innerHTML = [...alike, ...others.filter((x) => !alike.includes(x))]
+        .slice(0, 3)
+        .map(placeCard)
+        .join("");
+    }
+    $$("[data-share]").forEach((b) => b.addEventListener("click", () => p && sharePlace(p)));
+    processInstagram();
+  }
+
+  // Navin thikanache page ajun build kele nasel (places/<id>.html nahi),
+  // tar 404 aivaji Explore madhe tech thikan ughda.
+  function placeFallback() {
+    const m = location.pathname.match(/\/places\/([a-z0-9-]+)\.html$/);
+    if (!m || !PLACES.some((p) => p.id === m[1])) return false;
+    location.replace(new URL(`explore.html#${m[1]}`, document.baseURI).href);
+    return true;
   }
 
   /* ---------- Explore + place dialog ---------- */
   let dialog;
   let pdInfo;
   let pdReel;
+  let openedPlace = null;
 
   function initDialog() {
     dialog = $("#place-dialog");
@@ -351,10 +685,8 @@
         }
       }
     });
-    pdInfo.addEventListener("click", async (e) => {
-      if (!e.target.closest("[data-copy]")) return;
-      const ok = await copyText(location.href);
-      toast(ok ? bi("लिंक कॉपी झाली ✅", "Link copied ✅") : bi("लिंक कॉपी झाली नाही", "Couldn't copy the link"));
+    pdInfo.addEventListener("click", (e) => {
+      if (e.target.closest("[data-share]") && openedPlace) sharePlace(openedPlace);
     });
   }
 
@@ -379,12 +711,14 @@
         ${facts}
         <p class="pd-date">🗓️ ${bi("रील:", "Reel:")} ${dateBi(p.date)}</p>
         <div class="pd-actions">
-          ${p.map ? `<a class="btn btn-primary" href="${mapUrl(p.map)}" ${EXT}>📍 ${bi("Google Maps वर बघा", "Open in Google Maps")}</a>` : ""}
-          <a class="btn btn-ig" href="${reelUrl(p.reel)}" ${EXT}>▶ ${bi("Instagram वर बघा", "Watch on Instagram")}</a>
+          <a class="btn btn-primary" href="${placeHref(p)}">📄 ${bi("पूर्ण पान", "Full page")}</a>
+          ${p.map ? `<a class="btn btn-outline" href="${mapUrl(p.map)}" ${EXT}>📍 Google Maps</a>` : ""}
+          <a class="btn btn-ig" href="${reelUrl(p.reel)}" ${EXT}>▶ Instagram</a>
           ${p.yt ? `<a class="btn btn-yt" href="https://www.youtube.com/shorts/${encodeURIComponent(p.yt)}" ${EXT}>▶ YouTube</a>` : ""}
-          <button class="btn btn-outline" type="button" data-copy>🔗 ${bi("लिंक कॉपी करा", "Copy link")}</button>
+          <button class="btn btn-outline" type="button" data-share>🔗 ${bi("शेअर करा", "Share")}</button>
         </div>
       </div>`;
+    openedPlace = p;
     pdReel.innerHTML = reelEmbed(p.reel);
 
     try {
@@ -592,10 +926,19 @@
   }
 
   /* ---------- Start ---------- */
+  if (PAGE === "404" && placeFallback()) return;
   buildHeader();
   buildFooter();
   fillCommon();
-  const pages = { home: initHome, explore: initExplore, videos: initVideos, about: initAbout, collab: initCollab };
+  const pages = {
+    home: initHome,
+    explore: initExplore,
+    map: initMap,
+    videos: initVideos,
+    about: initAbout,
+    collab: initCollab,
+    place: initPlace,
+  };
   if (pages[PAGE]) pages[PAGE]();
   applyLang(currentLang());
 })();

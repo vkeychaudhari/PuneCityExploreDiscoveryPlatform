@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="mr" data-lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>पुण्याचा नकाशा — Pune Is Best City</title>
+  <meta name="description" content="आमच्या रील्समधली पुण्यातली आणि पुण्याजवळची ठिकाणं नकाशावर — तुमच्या जवळचं ठिकाण शोधा.">
+  <meta name="theme-color" content="#7A1E2C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pune Is Best City">
+  <meta property="og:title" content="पुण्याचा नकाशा — Pune Is Best City">
+  <meta property="og:description" content="आमच्या रील्समधली ठिकाणं नकाशावर.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try{if(localStorage.getItem("pibc-lang")==="en"){document.documentElement.setAttribute("data-lang","en");document.documentElement.lang="en";}}catch(e){}</script>
+</head>
+<body data-page="map"
+      data-title-mr="पुण्याचा नकाशा — Pune Is Best City"
+      data-title-en="Pune on a map — Pune Is Best City">
+
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-dark">🗺️ <span lang="mr">नकाशा</span><span lang="en">Map</span></span>
+        <h1><span lang="mr">पुण्याचा नकाशा</span><span lang="en">Pune on a map</span></h1>
+        <p>
+          <span lang="mr">आमच्या रील्समधली ठिकाणं नकाशावर. पिनवर क्लिक करा, किंवा तुमच्या जवळचं ठिकाण शोधा!</span>
+          <span lang="en">Places from our reels on a map. Tap a pin, or find what's near you!</span>
+        </p>
+      </div>
+    </section>
+    <div class="paithani" aria-hidden="true"></div>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="map-toolbar">
+          <div class="chips" id="map-chips" role="group"
+               aria-label="कॅटेगरी" data-i18n-attr="aria-label" data-mr-aria-label="कॅटेगरी" data-en-aria-label="Categories"></div>
+          <button class="btn btn-primary" type="button" id="near-me">📍 <span lang="mr">माझ्या जवळ काय आहे?</span><span lang="en">What's near me?</span></button>
+        </div>
+
+        <div class="map-layout">
+          <div id="map" role="region" aria-label="नकाशा"
+               data-i18n-attr="aria-label" data-mr-aria-label="नकाशा" data-en-aria-label="Map"></div>
+          <div class="map-list" id="map-list"></div>
+        </div>
+        <p class="muted small" id="dist-note" hidden>
+          <span lang="mr">अंतर सरळ रेषेत दाखवलं आहे; रस्त्याने थोडं जास्त असतं.</span>
+          <span lang="en">Distances are as the crow flies; by road it's a bit more.</span>
+        </p>
+
+        <div class="off-map">
+          <h3><span lang="mr">ही ठिकाणं आणि इव्हेंट्स नकाशावर नाहीत</span><span lang="en">Not on the map</span></h3>
+          <p class="muted small"><span lang="mr">इव्हेंट्स आणि ज्यांचा नेमका पत्ता रीलमध्ये नाही, ते इथे आहेत.</span><span lang="en">Events, and places without an exact address in the reel.</span></p>
+          <div class="tag-cloud" id="off-map"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

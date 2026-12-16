@@ -183,6 +183,28 @@
       </div>
     </section>
 
+    <!-- ===== Aaj kuthe jaycha? ===== -->
+    <section class="section section-tight" id="aaj-kuthe">
+      <div class="container">
+        <div class="picker" id="picker">
+          <div>
+            <span class="eyebrow">🎲 <span lang="mr">ठरत नाहीये?</span><span lang="en">Can't decide?</span></span>
+            <h2><span lang="mr">आज कुठे जायचं?</span><span lang="en">Where to go today?</span></h2>
+            <p class="muted"><span lang="mr">मूड निवडा आणि फासा टाका — आम्ही तुमच्यासाठी ठिकाण निवडतो!</span><span lang="en">Pick a mood and roll the dice — we'll choose a place for you!</span></p>
+            <div class="chips" id="picker-moods" role="group"
+                 aria-label="मूड" data-i18n-attr="aria-label" data-mr-aria-label="मूड" data-en-aria-label="Mood"></div>
+            <button class="btn btn-primary btn-lg" type="button" id="picker-roll">🎲 <span lang="mr">फासा टाका</span><span lang="en">Roll the dice</span></button>
+          </div>
+          <div class="picker-stage" id="picker-result" aria-live="polite">
+            <div class="picker-empty">
+              <span class="dice" aria-hidden="true">🎲</span>
+              <p><span lang="mr">फासा टाकल्यावर इथे तुमचं ठिकाण दिसेल</span><span lang="en">Your place will appear here</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Trending (pinned reels) ===== -->
     <section class="section section-tint">
       <div class="container">
