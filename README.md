@@ -48,18 +48,26 @@ python -m http.server 5500
 
 `index.html` double-click karun pan ughdel, pan Instagram ani YouTube videos local server var kiva online varach nit distat.
 
-## Online kasa takaycha (free)
+## Live website
 
-**Netlify (sagla sopa):**
+**https://vkeychaudhari.github.io/PuneCityExploreDiscoveryPlatform/** (GitHub Pages, free)
 
-1. https://app.netlify.com/drop var ja ani free account banva.
-2. Ha purna `PuneIsBestCity` folder tithe drag & drop kara.
-3. `xyz.netlify.app` ashi link milel. Site settings madhun naav badalta yeta.
-4. Nantar swatacha domain (e.g. `puneisbestcity.in`, available asel tar) jodta yeto.
+`main` branch var `git push` kela ki website 1-2 minitat aapoaap update hote:
 
-Content badalla ki folder parat drag & drop kara.
+```powershell
+git add -A; git commit -m "Update website"
+```
 
-GitHub Pages pan chalel, pan `username.github.io/repo/` ashya link var `404.html` che paths chalnar nahit. Netlify kiva swatacha domain best.
+```powershell
+git push
+```
+
+GitHub Pages chi setting: repo madhe **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save**.
+
+Chhoti kiva swatachi link havi asel tar:
+
+- **Swatacha domain** (e.g. `puneisbestcity.in`, available asel tar): Settings → Pages → Custom domain.
+- **Netlify:** https://app.netlify.com var free account banvun ha GitHub repo jodla ki `puneisbestcity.netlify.app` sarkhi link milu shakte (naav available asel tar).
 
 ## Tumhi check karaychya goshti
 
