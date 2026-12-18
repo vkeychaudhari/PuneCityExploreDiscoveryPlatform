@@ -6,7 +6,7 @@
      - sitemap.xml      : Google la saglya pages chi list
    Chalvaycha (project folder madhun):  node tools/build.mjs
    ========================================================= */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -77,6 +77,12 @@ PLACES.forEach((p, i) => {
   }
   if (p.kind && !["event", "experience"].includes(p.kind)) {
     problems.push(`${who}: kind fakt "event" kiva "experience" chalel`);
+  }
+  if (p.photo && !existsSync(join(ROOT, p.photo))) {
+    problems.push(`${who}: photo "${p.photo}" folder madhe sapadla nahi`);
+  }
+  if (p.photoY !== undefined && !(typeof p.photoY === "number" && p.photoY >= 0 && p.photoY <= 100)) {
+    problems.push(`${who}: photoY 0 te 100 madhla ankda hava`);
   }
 });
 if (problems.length) fail(`data.js madhe he tapasa:\n   - ${problems.join("\n   - ")}`);

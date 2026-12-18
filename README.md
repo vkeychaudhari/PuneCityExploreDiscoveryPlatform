@@ -65,7 +65,9 @@ git push
 
 ### Photo lavaycha asel tar
 
-Photo `assets/img/places/` madhe theva ani tya thikanala `photo: "assets/img/places/jejuri.jpg",` add kara. Photo nasel tar rangit card disto. Photo dila tar WhatsApp var link share kelyavar to photo pan disto.
+Photo `assets/img/places/` madhe theva ani tya thikanala `photo: "assets/img/places/jejuri.jpg",` add kara. Sadhya pratyek thikanala tyachya reel cha cover photo lavla aahe. Photo nasel tar rangit card disto. Photo dila tar WhatsApp var link share kelyavar to photo pan disto.
+
+Card var photo cha konta bhag disava te `photoY` ne tharta: `0` = varcha bhag, `50` = madhla, `100` = khalcha (default `40`). Udaharanarth chehra varti asel tar `photoY: 25,`.
 
 ## Computer var baghnyasathi
 

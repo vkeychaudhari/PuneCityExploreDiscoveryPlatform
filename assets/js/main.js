@@ -306,11 +306,21 @@
   }
 
   /* ---------- Place cards ---------- */
+  // photoY: photo cha konta bhag disava (0 = varcha, 100 = khalcha)
+  const photoY = (p) => {
+    const y = Number(p.photoY);
+    return Number.isFinite(y) ? Math.min(100, Math.max(0, y)) : 40;
+  };
+
   function posterHtml(p, extraClass = "") {
     const c = catById(p.cat) || {};
     return `
       <div class="poster g-${esc(p.cat)}${p.photo ? " has-photo" : ""} ${extraClass}">
-        ${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy">` : ""}
+        ${
+          p.photo
+            ? `<img src="${esc(BASE + p.photo)}" alt="" loading="lazy" decoding="async" style="object-position:50% ${photoY(p)}%">`
+            : ""
+        }
         <span class="poster-letter" aria-hidden="true">${esc(firstLetter(p.name.mr))}</span>
         <span class="poster-emoji" aria-hidden="true">${esc(p.emoji || c.emoji || "📍")}</span>
         <span class="poster-cat">${esc(c.emoji || "")} ${bi(esc(c.mr || ""), esc(c.en || ""))}</span>
