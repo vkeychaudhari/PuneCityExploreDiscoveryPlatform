@@ -114,6 +114,28 @@ window.CATEGORIES = [
    --------------------------------------------------------- */
 window.PLACES = [
   {
+    id: "rio-kitchen-bar-hinjawadi",
+    cat: "food",
+    tags: ["lifestyle"],
+    emoji: "🍸",
+    name: { mr: "रिओ किचन अँड बार", en: "Rio Kitchen & Bar" },
+    area: { mr: "हिंजवडी, पुणे", en: "Hinjawadi, Pune" },
+    desc: {
+      mr: "हिंजवडीत पार्टीसाठी भारी जागा! प्रशस्त इंटीरियर, भरगच्च बार, जागोजागी फोटोसाठी भारी स्पॉट्स आणि लेट नाईट डीजे सेट्ससोबत मोठा डान्स फ्लोर. ताटात चीझी स्टार्टर्स, क्रिस्पी फ्राईज, गरमागरम नान आणि शेवटी सिझलिंग ब्राउनी!",
+      en: "A great party spot in Hinjawadi! Spacious interiors, a well-stocked bar, photo spots all around and a big dance floor with late-night DJ sets. On the plate: cheesy starters, crispy fries, hot naan — and a sizzling brownie to finish!",
+    },
+    facts: [
+      { mr: "हिंजवडी–वाकड रोडवर, विवांता हॉटेलसमोर", en: "On Hinjewadi–Wakad Road, opposite Vivanta Hotel" },
+      { mr: "लेट नाईट डीजे — वीकेंड पार्टीसाठी बेस्ट", en: "Late-night DJ sets — made for a weekend party" },
+    ],
+    reel: "DhFOv4RTFNM",
+    date: "2026-12-17",
+    map: "Rio Kitchen And Bar Hinjawadi Pune",
+    lat: 18.5904,
+    lng: 73.7454,
+    keywords: "bar pub party nightlife dj restaurant drinks hinjawadi wakad",
+  },
+  {
     id: "prati-shirdi-sai-mandir",
     cat: "mandir",
     tags: ["weekend"],
