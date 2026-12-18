@@ -568,31 +568,26 @@ html:not([data-lang="en"]) body [lang="en"] {
   text-align: center;
   color: var(--cream);
   padding: clamp(48px, 8vw, 90px) 0 clamp(40px, 6vw, 66px);
-  background: linear-gradient(160deg, #3e0c18, #7a1e2c 55%, #a3301f);
+  /* Cover: davikade Shaniwar Wada, ujvikade Sinhagad; madhe text sathi gadad patta */
+  background:
+    radial-gradient(ellipse 55% 85% at 50% 50%, rgba(46, 7, 16, 0.55), rgba(46, 7, 16, 0) 75%),
+    url("../img/cover.webp") center 45% / cover no-repeat,
+    #4a0f1b;
 }
 
-.page-hero::before,
-.page-hero::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
+.page-hero h1,
+.page-hero p {
+  text-shadow: 0 2px 14px rgba(20, 3, 8, 0.55);
 }
 
-.page-hero::before {
-  width: 340px;
-  height: 340px;
-  right: -90px;
-  top: -110px;
-  background: radial-gradient(circle, rgba(247, 183, 51, 0.55), rgba(247, 183, 51, 0) 70%);
-}
-
-.page-hero::after {
-  width: 220px;
-  height: 220px;
-  left: -70px;
-  bottom: -120px;
-  background: radial-gradient(circle, rgba(232, 103, 12, 0.5), rgba(232, 103, 12, 0) 70%);
+/* Mobile var madhla gadad bhagach disto, mhanun Shaniwar Wada kade sarakto */
+@media (max-width: 640px) {
+  .page-hero {
+    background:
+      linear-gradient(180deg, rgba(46, 7, 16, 0.55), rgba(46, 7, 16, 0.7)),
+      url("../img/cover.webp") 14% center / cover no-repeat,
+      #4a0f1b;
+  }
 }
 
 .page-hero .container {
