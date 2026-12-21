@@ -463,23 +463,37 @@ html:not([data-lang="en"]) body [lang="en"] {
 }
 
 /* ---------- Home hero ---------- */
+/* Cover photo (3:1) purna ruandit khali basto: davikade Shaniwar Wada,
+   ujvikade Sinhagad. Varcha bhag photo chya madhlya maroon rangat milto. */
 .hero {
-  --sky-h: clamp(210px, 30vw, 400px);
   position: relative;
   overflow: hidden;
   color: var(--cream);
-  padding-bottom: calc(var(--sky-h) - 40px);
+  padding: clamp(64px, 9vw, 120px) 0 clamp(56px, 8vw, 104px);
   background:
-    linear-gradient(180deg, rgba(232, 103, 12, 0) 0%, rgba(232, 103, 12, 0.7) 38%, #f08a24 62%, #f7b733 84%, #fcd98a 100%)
-      left bottom / 100% var(--sky-h) no-repeat,
-    linear-gradient(180deg, #3e0c18 0%, #6e1b27 50%, #97291f 100%);
+    linear-gradient(180deg, #40000f 0%, rgba(64, 0, 15, 0) 45%) center bottom / 100% 33.4vw no-repeat,
+    url("../img/cover.webp") center bottom / 100% auto no-repeat,
+    #40000f;
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding-top: clamp(44px, 8vh, 90px);
+}
+
+.hero-sub {
+  text-shadow: 0 2px 12px rgba(20, 3, 8, 0.6);
+}
+
+/* Mobile var Shaniwar Wada disava ani text vachta yava */
+@media (max-width: 640px) {
+  .hero {
+    background:
+      linear-gradient(180deg, rgba(46, 7, 16, 0.55), rgba(46, 7, 16, 0.72)),
+      url("../img/cover.webp") 14% center / cover no-repeat,
+      #4a0f1b;
+  }
 }
 
 .hero-pill {
@@ -535,30 +549,6 @@ html:not([data-lang="en"]) body [lang="en"] {
 .hero-stats b {
   font-family: var(--font-head);
   color: var(--haldi);
-}
-
-.skyline {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 100%;
-  height: var(--sky-h);
-  pointer-events: none;
-}
-
-.flame {
-  animation: flicker 2.4s ease-in-out infinite;
-}
-
-@keyframes flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
 }
 
 /* ---------- Inner page hero ---------- */
