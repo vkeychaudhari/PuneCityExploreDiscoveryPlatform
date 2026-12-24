@@ -18,7 +18,7 @@ window.SITE = {
   youtube: "https://www.youtube.com/@Puneisbestcity",
   threads: "https://www.threads.com/@pune_is_best_city",
 
-  followers: "580+", // Instagram followers (21 Dec 2026 la 581) — vadhle ki ithe update kara
+  followers: "810+", // Instagram followers (24 Dec 2026 la 814) — vadhle ki ithe update kara
 
   // Pahije asel tar bhara; rikama asel tar button disnar nahi
   email: "", // e.g. "collab@example.com"
