@@ -116,6 +116,30 @@ window.CATEGORIES = [
    --------------------------------------------------------- */
 window.PLACES = [
   {
+    id: "windmill-chandani-chowk",
+    cat: "food",
+    tags: ["lifestyle"],
+    emoji: "🍕",
+    name: { mr: "विंडमिल रूफटॉप", en: "Windmill Rooftop" },
+    area: { mr: "चांदणी चौक, पुणे", en: "Chandani Chowk, Pune" },
+    desc: {
+      mr: "चांदणी चौकातलं दिव्यांनी उजळलेलं रूफटॉप! वुड-फायर ओव्हनमधला गरमागरम पिझ्झा, सुशी, कबाब आणि डेझर्टचा मल्टी-क्युझिन मेन्यू, भन्नाट कॉकटेल्स आणि छतावरून दिसणारा पुण्याचा सिटी व्ह्यू.",
+      en: "A rooftop glowing with lights at Chandani Chowk! Hot pizza from a wood-fired oven, a multi-cuisine menu of sushi, kebabs and desserts, great cocktails and a city view of Pune from the terrace.",
+    },
+    facts: [
+      { mr: "ख्रिसमस व्हिलेज: सांता, रेनडिअर आणि जायंट ख्रिसमस ट्री 🎄 (रीलनुसार)", en: "Christmas village with Santa, reindeer and a giant tree 🎄 (as per the reel)" },
+      { mr: "प्लॉट नं. ४४–४५, चांदणी चौक, कोथरूड", en: "Plot No. 44–45, Chandani Chowk, Kothrud" },
+    ],
+    reel: "DhUDVcHTzAX",
+    photo: "assets/img/places/windmill-chandani-chowk.jpg",
+    photoY: 69,
+    date: "2026-12-23",
+    map: "Windmill Pune Chandani Chowk",
+    lat: 18.50654,
+    lng: 73.78385,
+    keywords: "rooftop restaurant pizza sushi kebab cocktails christmas new year kothrud bavdhan city view",
+  },
+  {
     id: "panshet-junction-camping",
     cat: "weekend",
     tags: [],

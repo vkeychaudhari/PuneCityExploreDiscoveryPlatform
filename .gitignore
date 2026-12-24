@@ -2,6 +2,9 @@
 .claude/
 .vscode/
 
+# Netlify sathi banavleli zip
+*.zip
+
 # OS files
 Thumbs.db
 Desktop.ini
